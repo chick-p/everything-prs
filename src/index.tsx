@@ -1,7 +1,7 @@
 import { Context, Hono } from "hono";
 
 import { Home, Settings, Repositories } from "./pages/index";
-import { PullRequestHtml } from "./components/prs";
+import { PullRequestHtml, type PullRequestHtmlProps } from "./components/prs";
 import { repositoryHtml } from "./components/repos";
 import { TodayContributionHtml } from "./components/contribution";
 import { html } from "hono/html";
@@ -42,9 +42,9 @@ app.post("/api/token/encrypt", async (c) => {
   if (!origin || origin !== new URL(c.req.url).origin) {
     return c.json({ error: "origin not allowed" }, 403);
   }
-  let body;
+  let body: { token?: unknown };
   try {
-    body = await c.req.json();
+    body = await c.req.json<{ token?: unknown }>();
   } catch {
     return c.json({ error: "invalid json" }, 400);
   }
@@ -61,7 +61,8 @@ app.post("/prs", async (c) => {
   if (!token) {
     return c.html(UNAUTHORIZED_HTML);
   }
-  const body = await c.req.json();
+  const body =
+    await c.req.json<Pick<PullRequestHtmlProps, "repos" | "includeDraftPrs">>();
   const pullRequestHtml = await PullRequestHtml({
     token,
     repos: body.repos,
