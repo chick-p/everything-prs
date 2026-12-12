@@ -24,7 +24,7 @@ describe("GitHub#fetchRepos", () => {
   });
 
   it("skips nodes with a null owner instead of dropping the whole page", async () => {
-    vi.spyOn(global, "fetch").mockResolvedValue({
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
       ok: true,
       json: async () => ({
         data: {
@@ -63,7 +63,7 @@ describe("GitHub#fetchRepos", () => {
   });
 
   it("reports hasPermissionError when the API returns FORBIDDEN errors", async () => {
-    vi.spyOn(global, "fetch").mockResolvedValue({
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
       ok: true,
       json: async () => ({
         data: {
@@ -85,7 +85,7 @@ describe("GitHub#fetchRepos", () => {
   });
 
   it("reports hasError instead of silently ending pagination on failure", async () => {
-    vi.spyOn(global, "fetch").mockRejectedValue(new Error("network down"));
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("network down"));
     vi.spyOn(console, "error").mockImplementation(() => {});
 
     const client = new GitHub({ token: "test-token" });
@@ -102,7 +102,7 @@ describe("GitHub#fetchAllRepos", () => {
 
   it("propagates hasError when a page fails mid-pagination", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const fetchMock = vi.spyOn(global, "fetch");
+    const fetchMock = vi.spyOn(globalThis, "fetch");
     fetchMock.mockResolvedValueOnce({
       ok: true,
       json: async () => ({
@@ -136,7 +136,7 @@ describe("GitHub#fetchAllRepos", () => {
   });
 
   it("propagates hasPermissionError from any page", async () => {
-    vi.spyOn(global, "fetch").mockResolvedValue({
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
       ok: true,
       json: async () => ({
         data: {

@@ -18,9 +18,11 @@ function bytesToBase64(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
+export type TokenKeyUsage = "encrypt" | "decrypt";
+
 export async function importEncryptionKey(
   base64Key: string,
-  usages: KeyUsage[] = ["encrypt", "decrypt"],
+  usages: TokenKeyUsage[] = ["encrypt", "decrypt"],
 ): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     "raw",
