@@ -1,6 +1,4 @@
 import { Context, Hono } from "hono";
-import { serveStatic } from "hono/cloudflare-workers";
-import manifest from "__STATIC_CONTENT_MANIFEST";
 
 import { Home, Settings, Repositories } from "./pages/index";
 import { PullRequestHtml } from "./components/prs";
@@ -29,8 +27,6 @@ async function resolveTokenFromRequest(c: AppContext): Promise<string | null> {
 }
 
 const app = new Hono<{ Bindings: Bindings }>();
-
-app.get("/static/*", serveStatic({ root: "./", manifest }));
 
 app.get("/", (c) => {
   return c.html(<Home />);
