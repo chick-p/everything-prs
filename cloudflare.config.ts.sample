@@ -1,0 +1,12 @@
+import { bindings, defineConfig } from "cf/config";
+
+export default defineConfig({
+  worker: {
+    name: "everything-prs",
+    compatibilityDate: "2024-09-16",
+    entrypoint: "src/index.tsx",
+    env: {
+      TZ: bindings.text("Asia/Tokyo"),
+    },
+  },
+});
