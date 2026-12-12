@@ -2,8 +2,8 @@ name = "everything-prs"
 compatibility_date = "2024-09-16"
 main = "src/index.tsx"
 
-[site]
-bucket = "./public"
+[assets]
+directory = "./public"
 
 [vars]
 TZ = "Asia/Tokyo"
