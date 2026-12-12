@@ -4,7 +4,6 @@ import { Home, Settings, Repositories } from "./pages/index";
 import { PullRequestHtml, type PullRequestHtmlProps } from "./components/prs";
 import { repositoryHtml } from "./components/repos";
 import { TodayContributionHtml } from "./components/contribution";
-import { html } from "hono/html";
 import {
   importEncryptionKey,
   encryptToken,
