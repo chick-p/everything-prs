@@ -5,7 +5,12 @@ import { PullRequestHtml } from "./components/prs";
 import { repositoryHtml } from "./components/repos";
 import { TodayContributionHtml } from "./components/contribution";
 import { html } from "hono/html";
-import { importEncryptionKey, encryptToken, resolveToken } from "./lib/token";
+import {
+  importEncryptionKey,
+  encryptToken,
+  resolveToken,
+  type TokenKeyUsage,
+} from "./lib/token";
 
 type Bindings = {
   TZ: string;
@@ -16,7 +21,7 @@ type AppContext = Context<{ Bindings: Bindings }>;
 
 const UNAUTHORIZED_HTML = `<div>Unauthorized</div>`;
 
-function getTokenKey(c: AppContext, usage: KeyUsage): Promise<CryptoKey> {
+function getTokenKey(c: AppContext, usage: TokenKeyUsage): Promise<CryptoKey> {
   return importEncryptionKey(c.env.TOKEN_ENCRYPTION_KEY, [usage]);
 }
 

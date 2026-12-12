@@ -176,7 +176,12 @@ export class GitHub {
       }>(query, variables);
 
       const repositories = data.viewer.watching.nodes
-        .filter((repo) => repo.owner !== null)
+        .filter(
+          (
+            repo,
+          ): repo is typeof repo & { owner: NonNullable<typeof repo.owner> } =>
+            repo.owner !== null,
+        )
         .filter((repo) => includeOrgs || repo.owner.__typename === "User")
         .map((repo) => ({
           owner: repo.owner.login,
