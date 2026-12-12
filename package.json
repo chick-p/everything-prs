@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "cf build",
-    "cf-typegen": "cf workers types"
+    "cf-typegen": "cf workers types",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@octokit/rest": "^22.0.1",
@@ -29,6 +30,7 @@
     "eslint-config-prettier": "^10.1.9",
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"

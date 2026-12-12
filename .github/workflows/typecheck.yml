@@ -1,0 +1,44 @@
+name: typecheck
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ./.node-version
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+        env:
+          CI: true
+
+      # The generated Workers types import cloudflare.config.ts, which is gitignored.
+      - name: Prepare cloudflare config
+        run: cp cloudflare.config.ts.sample cloudflare.config.ts
+
+      - name: Generate Workers types
+        run: pnpm run cf-typegen
+
+      - name: Run typecheck
+        run: pnpm run typecheck
