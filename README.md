@@ -2,7 +2,7 @@
 
 ## Prepare
 
-Rename `wrangler.toml.sample` to `wrangler.toml`.
+Copy `cloudflare.config.ts.sample` to `cloudflare.config.ts`.
 
 ### Token encryption key
 
@@ -21,7 +21,7 @@ TOKEN_ENCRYPTION_KEY=<generated key>
 For production, register it as a Cloudflare Workers secret:
 
 ```shell
-wrangler secret put TOKEN_ENCRYPTION_KEY
+pnpm exec cf workers secrets update TOKEN_ENCRYPTION_KEY --worker everything-prs
 ```
 
 ## GitHub Token
