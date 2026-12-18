@@ -18,8 +18,3 @@ updates:
       octkit:
         patterns:
           - "@octokit/*"
-      eslint:
-        patterns:
-          - "@eslint/*"
-          - "eslint*"
-          - "typescript-eslint"
