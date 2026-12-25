@@ -22,7 +22,7 @@
     "hono": "^5.0.3"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/vite-plugin": "^2.2.2",
     "@octokit/types": "^19.0.0",
     "cf": "^1.1.0",
     "npm-run-all2": "^9.1.0",
