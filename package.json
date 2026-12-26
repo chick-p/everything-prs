@@ -1,7 +1,7 @@
 {
   "name": "everything-prs",
   "type": "module",
-  "packageManager": "pnpm@11.9.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "dev": "cf dev",
     "deploy": "cf deploy",
